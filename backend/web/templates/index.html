@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Панель стратегического управления</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'app.css' %}">
+</head>
+<body>
+  <header class="top">
+    <h1>Панель стратегического управления</h1>
+    <div id="userbox" hidden>
+      <span id="whoami"></span>
+      <button id="logout" type="button">Выйти</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="login-view" aria-labelledby="login-title">
+      <h2 id="login-title">Вход</h2>
+      <form id="login-form">
+        <label for="username">Логин</label>
+        <input id="username" name="username" autocomplete="username" required>
+        <label for="password">Пароль</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button type="submit">Войти</button>
+        <p id="login-error" class="error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <section id="app-view" hidden>
+      <div class="period">
+        <label for="from">С</label><input id="from" type="date">
+        <label for="to">По</label><input id="to" type="date">
+        <button id="refresh" type="button">Обновить</button>
+      </div>
+      <p id="app-error" class="error" role="alert" hidden></p>
+
+      <h2>Цели</h2>
+      <table id="goals-table">
+        <thead>
+          <tr><th>Цель</th><th>Перспектива</th><th>Факт, %</th><th>План по времени, %</th><th>Статус</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <div id="util-block" hidden>
+        <h2>Загрузка специалистов</h2>
+        <p id="util-text"></p>
+      </div>
+
+      <div id="margin-block" hidden>
+        <h2>Маржинальность проектов</h2>
+        <table id="margin-table">
+          <thead><tr><th>Проект</th><th>Выручка</th><th>Затраты</th><th>Маржа, %</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="{% static 'app.js' %}"></script>
+</body>
+</html>

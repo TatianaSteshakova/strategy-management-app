@@ -1,0 +1,22 @@
+:root { --ok: #1b6e3a; --warn: #8a5a00; --bad: #a11d1d; --line: #c9ced6; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 "Segoe UI", Arial, sans-serif; color: #1c2430; background: #f6f7f9; }
+.top { display: flex; justify-content: space-between; align-items: center;
+       padding: 12px 24px; background: #fff; border-bottom: 1px solid var(--line); }
+.top h1 { font-size: 20px; margin: 0; }
+main { max-width: 1000px; margin: 24px auto; padding: 0 16px; }
+h2 { font-size: 18px; margin: 28px 0 8px; }
+form { display: grid; gap: 8px; max-width: 320px; }
+input, button { font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 4px; }
+button { background: #24476b; color: #fff; border-color: #24476b; cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 3px solid #f2b94b; outline-offset: 2px; }
+.period { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { padding: 8px 10px; border: 1px solid var(--line); text-align: left; }
+th { background: #eef1f5; }
+.error { color: var(--bad); }
+/* цвет всегда дублируется текстом статуса, чтобы не зависеть от восприятия цвета */
+.st { font-weight: 600; }
+.st-achieved, .st-on_track { color: var(--ok); }
+.st-at_risk { color: var(--warn); }
+.st-off_track { color: var(--bad); }
